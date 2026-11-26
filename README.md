@@ -1,0 +1,14 @@
+# Planes Through the Centre of the Permutohedron: Faces, Vacuus Plates and Their Count, in Lean
+
+Lean 4 (v4.37.0-rc1; Mathlib at the commit pinned in `lakefile.toml`) proofs about the permutohedron for DICTO's
+paper #120, *The Vacuus and the Resonus: Form and Emptiness in the Planes of Polyhedra* (Version 1,
+doi:10.5281/zenodo.24521889), and paper #105, *DICTO 1:2 Truncated Octahedron: The 4D Vacuus of the Permutohedron*
+(doi:10.5281/zenodo.24121177, Theorem 3): its faces from ordered partitions are exposed, of dimension `n - m`, and every
+nonempty exposed face is one of them; the plane through the centre and each ridge (Theorem 3 (i)); when two ridges share
+that plane (Theorem 3 (ii)); the number of such planes (Theorem 3 (iii), OEIS A402191), for all ridges (nonempty exposed
+faces of dimension `n - 3`, `n ≥ 3`); and the planes through the centre parallel to the facets, their number, and which of
+them pass through ridges. Statements: `Challenge.lean`;
+proofs: `Solution.lean` from the library `PermFaces/`, which uses TauCeti's formalization of Rado's theorem (three files
+copied unchanged except import paths into `Vendor/TauCeti/`; see `NOTICE`). Description and sources: `formalization.yaml`.
+Check: `scripts/verify-comparator.sh`. Repository: https://github.com/DICTOR-Master/permutohedron-planes-lean.
+With Claude (Anthropic).

@@ -1,0 +1,422 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Planes Through the Centre of the Permutohedron: Faces, Vacuus Plates and Their Count, in Lean"
+  description: >-
+    The permutohedron in R^n is the convex hull of the rearrangements of
+    (n, n-1, ..., 1). This entry proves that for every ordered partition of
+    the coordinates into m nonempty blocks the corresponding face is an
+    exposed face of dimension n - m, and conversely that every nonempty
+    exposed face is the face of an ordered partition, with k blocks when its
+    dimension is n - k. For the ridges (m = 3, blocks of sizes a, b, c) it
+    proves that the plane through the centre and the ridge is
+    {y : sum y = 0, c(a+b) sum over B1 + a(b+c) sum over B3 = 0}; that two
+    ridges give the same plane exactly when they are equal or reverses, or
+    both have a = c and the same or complementary middle blocks; and that
+    the number of distinct planes is the closed formula of OEIS A402191 for
+    every n >= 3 (values 3, 15, 65, 225, 770, 2443 for n = 3 to 8); for
+    n >= 3 the count is also proved for the set of planes through the centre
+    and the nonempty exposed faces of dimension n - 3, defined without
+    partitions. For the
+    planes through the centre parallel to the facets (the resonance
+    arrangement), it proves that two facets share a plane exactly when their
+    sets are equal or complementary, that there are 2^(n-1) - 1 such planes,
+    that each facet is nonempty and its plane has dimension n - 2, and exactly
+    which of them are also ridge planes: all of them for odd n, all but
+    2^(n-2) for even n. The source paper (DICTO, The Vacuus and the Resonus)
+    calls the two families the Vacuus and the Resonus. The proofs build on
+    TauCeti's formalization of Rado's theorem.
+    Audience: readers of polytope geometry and Mathlib users working with
+    convex sets and permutations.
+  authors:
+    - name: "DICTO"
+      orcid: "0009-0001-2620-2036"
+      github: "DICTOR-Master"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "DICTO"
+      orcid: "0009-0001-2620-2036"
+      github: "DICTOR-Master"
+
+classification:
+  arxiv: ["math.CO", "math.MG"]
+  msc2020: ["52B12", "52C35", "52B05", "05A15"]
+
+sources:
+  - title: "The Vacuus and the Resonus: Form and Emptiness in the Planes of Polyhedra"
+    authors:
+      - name: "DICTO"
+        orcid: "0009-0001-2620-2036"
+        github: "DICTOR-Master"
+    id: "doi:10.5281/zenodo.24521889"
+    type: "paper"
+    location: "Zenodo, Version 1 (all versions: doi:10.5281/zenodo.24521888); Theorem 3 (i) to (iv) and Theorem 5"
+    relationship: "formalizes"
+    note: >-
+      Read (the statements formalized and their proofs). Theorem 3 (i) is
+      span_centred_ridge, (ii) is plate_eq_iff, (iii) is card_plateSet with
+      plates_three to plates_eight, and card_ridge_planes (through
+      plateSet_eq_ridge_planes) for all ridges, (iv) is dirs_eq_plate_iff,
+      resonusSet_subset_plateSet_of_odd and card_resonus_diff_plate_even;
+      Theorem 5 (the facet-parallel planes of the permutohedron; a
+      classical arrangement, the restricted all-subset or resonance
+      arrangement, which the paper names the Resonus; 2^(n-1) - 1 planes) is
+      dirs_eq_iff, vectorSpan_facet_eq_iff, card_resonusSet and
+      resonus_parallel. The face statements (flagFace_isExposed,
+      finrank_vectorSpan_flagFace, facet_isExposed, vectorSpan_facet,
+      finrank_vectorSpan_facet, and the converses exposed_eq_flagFace,
+      exposed_eq_flagFace_of_finrank, ridge_eq_flagFace, facet_eq_facet) are
+      the classical facts the paper uses.
+    author_endorsement: "participated"
+  - title: "DICTO 1:2 Truncated Octahedron: The 4D Vacuus of the Permutohedron"
+    authors:
+      - name: "DICTO"
+        orcid: "0009-0001-2620-2036"
+        github: "DICTOR-Master"
+    id: "doi:10.5281/zenodo.24121177"
+    type: "paper"
+    location: "Zenodo (#105, Version 4); Theorem 3 (the count), with the normal formula and the coincidence rule used in its proof"
+    relationship: "formalizes"
+    note: >-
+      The count of the ridge planes of the permutohedron (Theorem 3:
+      card_plateSet and card_ridge_planes, plates_three to plates_eight; #120
+      Theorem 3 (iii)
+      restates it). Its normal formula and the coincidence rule in its proof
+      are the statements span_centred_ridge and plate_eq_iff.
+    author_endorsement: "participated"
+  - title: "An inequality"
+    authors:
+      - "R. Rado"
+    id: "doi:10.1112/jlms/s1-27.1.1"
+    type: "paper"
+    location: "J. London Math. Soc. 27 (1952) 1-6"
+    relationship: "background"
+    note: >-
+      Cited through #120 (not reread for this entry): the permutohedron as the set of
+      vectors majorized by (n, ..., 1). Used through TauCeti's formalization
+      (see related_formalizations).
+    author_endorsement: "n/a"
+  - title: "Ranking patterns of unfolding models of codimension one"
+    authors:
+      - "H. Kamiya"
+      - "A. Takemura"
+      - "H. Terao"
+    id: "arXiv:1003.0040"
+    type: "paper"
+    location: "Adv. Appl. Math. 47 (2011) 379-400; Section 3 (the restricted all-subset arrangement)"
+    relationship: "background"
+    note: >-
+      Cited through #120 (read there, not reread for this entry): the planes
+      sum over S = 0 on the sum-zero space, 2^(n-1) - 1 of them. The Resonus
+      statements (dirs_eq_iff, card_resonusSet) are this classical arrangement.
+    author_endorsement: "n/a"
+  - title: "Chamber behavior of double Hurwitz numbers in genus 0"
+    authors:
+      - "S. Shadrin"
+      - "M. Shapiro"
+      - "A. Vainshtein"
+    id: "arXiv:math/0611442"
+    type: "paper"
+    location: "Adv. Math. 217 (2008) 79-96; the resonance arrangement"
+    relationship: "background"
+    note: >-
+      Cited through #120: the name resonance arrangement.
+    author_endorsement: "n/a"
+  - title: "A402191: Number of distinct hyperplanes through the center of the (n-1)-dimensional permutohedron that are spanned by its ridges (faces of codimension 2)"
+    authors:
+      - "James Baker"
+    id: "https://oeis.org/A402191"
+    type: "other"
+    location: "OEIS sequence A402191"
+    relationship: "background"
+    note: >-
+      The sequence whose closed formula card_ridge_planes proves for the
+      planes through the centre and the ridges (card_plateSet in partition
+      form), with first values plates_three to plates_eight. The sequence was
+      contributed from
+      #105 (its entry links #105, Theorem 3): it records the same count, not
+      an independent confirmation.
+    author_endorsement: "participated"
+  - title: "Lectures on Polytopes"
+    authors:
+      - "G. M. Ziegler"
+    id: "doi:10.1007/978-1-4613-8431-1"
+    type: "book"
+    location: "Graduate Texts in Mathematics 152, Springer (1995); Example 0.10 (the permutohedron and its faces)"
+    relationship: "background"
+    note: >-
+      Cited through #120, #105 and the OEIS entry (not reread for this
+      entry): the faces of the permutohedron correspond to ordered
+      partitions. The entry proves this for exposed faces; it does not rely
+      on the book.
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/6d810e58e90dc1a8f89e5cb6056ee36c26da67d3/TauCeti/Analysis/Convex/PermutationOrbit.lean"
+    relationship: "builds-on"
+    note: >-
+      TauCeti's formalization of Rado's theorem (mem_convexHull_range_comp_perm_iff
+      and the prefix-sum lemmas). Three of its files are copied into this
+      entry under Vendor/TauCeti/ (Apache-2.0; see NOTICE and fidelity) and
+      the face proofs use them. Not part of this entry's claims.
+
+status:
+  scope: >-
+    Formalized (Challenge, 33 theorems): the faces of the permutohedron from
+    ordered partitions (exposed, dimension n - m) and the converse (every
+    nonempty exposed face comes from an ordered partition; dimension n - k
+    gives k blocks; facets are the faces of one proper nonempty set), facets
+    and their direction spaces, the plane through the centre and each ridge,
+    when two ridges share it, their number (closed formula, n >= 3, and
+    n = 3 to 8), the same number for the planes through the centre and all
+    nonempty exposed faces of dimension n - 3 (n >= 3), and the
+    Resonus: when two facets share a plane, the number 2^(n-1) - 1,
+    nonempty facets and dimension, and which Resonus planes are ridge planes.
+    Faces are exposed faces in Mathlib's sense (IsExposed); faces defined as
+    convex extreme subsets are not treated (for a polytope every face is
+    exposed; that fact is not formalized). Not formalized: Theorem 3 (v) of
+    #120 (no plate is a mirror); the type-B results and the catalogue of #120.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (Anthropic)", "Claude Fable 5.2 (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code agents wrote the definitions, the statements and the
+        proofs and ran the Lake builds and the comparator against Mathlib and
+        the three vendored TauCeti files (Lean v4.37.0-rc1) on Linux compute
+        machines. The faces, the ridge planes and the plate coincidences were
+        written by the Opus agent; the count, the Resonus file, the converse
+        face statements and the comparator setup by a Fable subagent, each
+        rebuilt and checked by the Opus agent.
+      cost:
+        wall_time: "about two days (26 to 27 November 2026)"
+        spend_usd: "subscription-based"
+        hardware: "local Linux machines"
+      prompting_notes: >-
+        DICTO stated the results in papers #105 and #120, asked for them in
+        Lean, and chose the title.
+  spend_usd: "subscription-based"
+  notes: >-
+    DICTO posed the formalization and directed the work; every definition,
+    statement and proof was written by the agents. Every build was checked
+    by a full recompilation, #print axioms (only propext, Classical.choice
+    and Quot.sound) and the lake comparator (with a negative control). No
+    independent human line-by-line audit of the Lean code has been made.
+    The match between the Challenge statements and the papers was checked by
+    the agents only.
+
+fidelity:
+  divergences: >-
+    (1) The permutohedron P n is the convex hull of the rearrangements of
+    (n, ..., 1), not centred; the centre ((n+1)/2, ...) is subtracted in
+    span_centred_ridge, and all planes are stated as subspaces of the
+    sum-zero space. (2) The directory Vendor/TauCeti/ contains three files
+    copied from the TauCeti library (https://github.com/TauCetiProject/TauCeti,
+    Apache-2.0, Copyright (c) 2026 The Tau Ceti contributors) at commit
+    6d810e58e90dc1a8f89e5cb6056ee36c26da67d3:
+    TauCeti/Algebra/BigOperators/Finset/PartialSum.lean,
+    TauCeti/Analysis/Convex/Majorization.lean and
+    TauCeti/Analysis/Convex/PermutationOrbit.lean, unchanged except for their
+    import paths (TauCeti.X became Vendor.TauCeti.X) and a header comment
+    recording the source; declaration names (TauCeti.*) are kept. They are
+    not this entry's work: they supply Rado's theorem (prefix-sum bound and
+    permutation invariance) used by the proofs. The Challenge imports only
+    Mathlib; its VR.prefixSum (the sum of the first k coordinates) is a copy
+    of TauCeti.prefixSum, and Solution.lean proves the copied definitions
+    equal the library's (bridge_top, bridge_facet, bridge_flagFace,
+    bridge_resonusSet). (3) A face is given by an ordered partition (a surjective
+    key : Fin n -> Fin m) as flagFace: the points of P n where every initial
+    union of blocks has the largest coordinate sum occurring on P n (top n k,
+    defined with VR.prefixSum); a facet is facet S for one set S. The
+    entry proves these are exposed faces of dimension n - m and n - 2, and
+    that every nonempty exposed face is of this form (exposed_eq_flagFace,
+    exposed_eq_flagFace_of_finrank, ridge_eq_flagFace, facet_eq_facet). (4) A ridge is the flagFace of a surjective
+    key : Fin n -> Fin 3; its Vacuus plate is stated by the explicit equation
+    permPlate, linked to the ridge by span_centred_ridge; plate_eq_iff,
+    card_plateSet and plates_* are stated for permPlate; for n >= 3,
+    plateSet_eq_ridge_planes proves plateSet n = ridgePlanes n, the set of
+    planes through the centre spanned by the nonempty exposed faces of
+    dimension n - 3 (no partitions in its definition), and card_ridge_planes
+    gives the A402191 formula for it. That permPlate has
+    dimension n - 2 is not stated separately. (5) The Resonus
+    plane of facet S is its direction space vectorSpan (facet S) = dirs S;
+    'through the centre, parallel to the facet' is built into this
+    definition; resonus_parallel collects it with the nonemptiness of the
+    facet. That the facets facet S are all the nonempty exposed faces of
+    dimension n - 2 is facet_eq_facet (n >= 2); the Resonus is not restated
+    as a set defined without sets S. (6)
+    Counts are Set.ncard of sets of submodules; the sum in card_plateSet
+    uses natural-number division of factorials (exact here). (7) IsExposed
+    holds for the empty set; nonemptiness of flagFace key follows from
+    finrank_vectorSpan_flagFace when m < n and is proved in the library
+    (exists_vertex_flag) but not stated in the Challenge for m = n. (8)
+    Theorem 3 (iv) is stated as dirs_eq_plate_iff (a plate is a Resonus plane
+    exactly when a = c, and then for its middle block), the inclusion for odd
+    n and the number of Resonus planes that are not plates for even n; the
+    paper's wording 'splits with a part of even size' is not stated
+    literally.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Every definition and statement in the Challenge is copied from the Lean
+    library PermFaces (namespace PermFaces) into the
+    namespace VR; the Solution restates the Challenge
+    and transfers each proof from the library. The comparator accepts all
+    33 theorems and rejects a deliberately altered statement. Formal search
+    (26 November 2026): Mathlib (no permutohedron faces), public Lean code
+    for permutohedron, majorization and Rado; found TauCeti (Rado's theorem,
+    used here); no earlier formalization of the ridge planes, their count or
+    the resonance arrangement of the permutohedron was found. Classical: the
+    faces (Rado; Ziegler) and the Resonus statements (the resonance
+    arrangement). From #105 and #120: the ridge planes, their coincidences
+    and count, and which Resonus planes are ridge planes.
+
+alignment:
+  namespace: "VR"
+  statements:
+    - source: "classical (Ziegler, Example 0.10; used in #120 Section 6): faces from ordered partitions are exposed"
+      lean: "VR.flagFace_isExposed"
+      module: "Challenge"
+      status: "proved"
+    - source: "classical (Ziegler, Example 0.10; used in #120 Section 6): faces from ordered partitions have dimension n - m"
+      lean: "VR.finrank_vectorSpan_flagFace"
+      module: "Challenge"
+      status: "proved"
+    - source: "classical (Rado; Ziegler): facets are exposed"
+      lean: "VR.facet_isExposed"
+      module: "Challenge"
+      status: "proved"
+    - source: "classical (Rado; Ziegler): direction space of a facet"
+      lean: "VR.vectorSpan_facet"
+      module: "Challenge"
+      status: "proved"
+    - source: "classical (Rado; Ziegler): facets have dimension n - 2"
+      lean: "VR.finrank_vectorSpan_facet"
+      module: "Challenge"
+      status: "proved"
+    - source: "classical (Ziegler, Example 0.10): every nonempty exposed face is the face of an ordered partition"
+      lean: "VR.exposed_eq_flagFace"
+      module: "Challenge"
+      status: "proved"
+    - source: "classical (Ziegler, Example 0.10): a nonempty exposed face of dimension n - k (k <= n) has k blocks"
+      lean: "VR.exposed_eq_flagFace_of_finrank"
+      module: "Challenge"
+      status: "proved"
+    - source: "classical (Ziegler, Example 0.10): for n >= 3 the nonempty exposed faces of dimension n - 3 are three-block faces"
+      lean: "VR.ridge_eq_flagFace"
+      module: "Challenge"
+      status: "proved"
+    - source: "classical (Ziegler, Example 0.10): for n >= 2 the nonempty exposed faces of dimension n - 2 are the facets of proper nonempty sets"
+      lean: "VR.facet_eq_facet"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 3 (i) (#105: the normal formula)"
+      lean: "VR.span_centred_ridge"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 3 (ii)"
+      lean: "VR.plate_eq_iff"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 3 (iii); #105 Theorem 3; A402191"
+      lean: "VR.card_plateSet"
+      module: "Challenge"
+      status: "proved"
+    - source: "link, not a separate statement of #120: for n >= 3 the plates of the three-block partitions are the planes through the centre and the nonempty exposed faces of dimension n - 3"
+      lean: "VR.plateSet_eq_ridge_planes"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 3 (iii); #105 Theorem 3; A402191: the count for the planes through the centre and the nonempty exposed faces of dimension n - 3"
+      lean: "VR.card_ridge_planes"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 3 (iii), value for n = three"
+      lean: "VR.plates_three"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 3 (iii), value for n = four"
+      lean: "VR.plates_four"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 3 (iii), value for n = five"
+      lean: "VR.plates_five"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 3 (iii), value for n = six"
+      lean: "VR.plates_six"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 3 (iii), value for n = seven"
+      lean: "VR.plates_seven"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 3 (iii), value for n = eight"
+      lean: "VR.plates_eight"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 5 (parallel facets share one plane)"
+      lean: "VR.dirs_eq_iff"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 5 (parallel facets share one plane)"
+      lean: "VR.vectorSpan_facet_eq_iff"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 5 (2^(n-1) - 1 planes)"
+      lean: "VR.card_resonusSet"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 5, value for n = three"
+      lean: "VR.resonus_three"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 5, value for n = four"
+      lean: "VR.resonus_four"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 5, value for n = five"
+      lean: "VR.resonus_five"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 5, value for n = six"
+      lean: "VR.resonus_six"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 5, value for n = seven"
+      lean: "VR.resonus_seven"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 5, value for n = eight"
+      lean: "VR.resonus_eight"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 5 (each Resonus plane: nonempty facet, dimension n - 2)"
+      lean: "VR.resonus_parallel"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 3 (iv)"
+      lean: "VR.dirs_eq_plate_iff"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 3 (iv), n odd"
+      lean: "VR.resonusSet_subset_plateSet_of_odd"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 3 (iv), n even (stated as the complement: 2^(n-2) Resonus planes are not plates)"
+      lean: "VR.card_resonus_diff_plate_even"
+      module: "Challenge"
+      status: "proved"
+
+acknowledgements: >-
+  Mathlib (convex sets, exposed faces, affine spans, finite sets); TauCeti
+  (Rado's theorem and majorization); R. Rado; G. M. Ziegler; H. Kamiya,
+  A. Takemura and H. Terao.
