@@ -9,3 +9,4 @@ public import PermFaces.Coincide
 public import PermFaces.Count
 public import PermFaces.Resonus
 public import PermFaces.Complete
+public import PermFaces.Mirror

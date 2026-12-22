@@ -44,7 +44,12 @@ that occurs on `P n` (`top n k`, the sum of the `k` largest entries). `facet S` 
 10. `resonusSet_subset_plateSet_of_odd`, `card_resonus_diff_plate_even`: for odd `n ≥ 3` every Resonus plane is a Vacuus
     plate; for even `n ≥ 4` exactly `2^(n-2)` Resonus planes are not.
 
-**Sources.** DICTO, *The Vacuus and the Resonus* (paper #120, Version 1, doi:10.5281/zenodo.24521889), Theorems 3 and 5. The
+*No plate is a mirror.* `braidMirror i j = {y | ∑ y = 0 ∧ y i = y j}` is the mirror `xᵢ = xⱼ` of the braid
+arrangement in the sum-zero space.
+11. `permPlate_ne_braidMirror`, `braidMirror_not_mem_plateSet` (**#120 Theorem 3 (v)**): for `i ≠ j` no Vacuus plate is
+    `braidMirror i j`.
+
+**Sources.** DICTO, *The Vacuus and the Resonus* (paper #120, Version 2, doi:10.5281/zenodo.24581549), Theorems 3 and 5. The
 faces of the permutohedron, Rado's theorem and the facet-parallel planes (the resonance arrangement; Kamiya, Takemura and
 Terao 2011) are classical (Rado 1952; Ziegler, *Lectures on Polytopes*, Example 0.10). Every definition and statement is
 copied from the Lean library `PermFaces` (here namespace `VR`); `prefixSum` (the sum of the first `k` coordinates) is copied
@@ -252,6 +257,37 @@ theorem plates_seven : (plateSet 7).ncard = 770 := by
   sorry
 
 theorem plates_eight : (plateSet 8).ncard = 2443 := by
+  sorry
+
+/-! ### No plate is a mirror -/
+
+/-- The mirror `xᵢ = xⱼ` of the braid arrangement (the reflection exchanging coordinates `i` and `j`), as a hyperplane of
+the sum-zero space. -/
+def braidMirror (i j : Fin n) : Submodule ℝ (Fin n → ℝ) where
+  carrier := {y | ∑ k, y k = 0 ∧ y i = y j}
+  add_mem' := by
+    rintro x y ⟨hx1, hx2⟩ ⟨hy1, hy2⟩
+    refine ⟨?_, ?_⟩
+    · simp [Finset.sum_add_distrib, hx1, hy1]
+    · simp [hx2, hy2]
+  zero_mem' := by simp
+  smul_mem' := by
+    rintro t y ⟨h1, h2⟩
+    refine ⟨?_, ?_⟩
+    · show ∑ k, t * y k = 0
+      rw [← Finset.mul_sum, h1, mul_zero]
+    · show t * y i = t * y j
+      rw [h2]
+
+/-- **#120 Theorem 3 (v), each ridge.** The Vacuus plate of a ridge (an ordered partition into three nonempty blocks) is
+not a mirror `xᵢ = xⱼ` of the braid arrangement. -/
+theorem permPlate_ne_braidMirror {key : Fin n → Fin 3} (hk : Function.Surjective key) {i j : Fin n} (hij : i ≠ j) :
+    permPlate (block key 0) (block key 1) (block key 2) ≠ braidMirror i j := by
+  sorry
+
+/-- **#120 Theorem 3 (v).** No Vacuus plate of the permutohedron is a mirror `xᵢ = xⱼ` of the braid arrangement. The paper
+says `n ≥ 3`; for `n < 3` there are no ridges and `plateSet n` is empty, so the statement is given for every `n`. -/
+theorem braidMirror_not_mem_plateSet {i j : Fin n} (hij : i ≠ j) : braidMirror i j ∉ plateSet n := by
   sorry
 
 /-! ### The Resonus -/

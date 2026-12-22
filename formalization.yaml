@@ -24,7 +24,8 @@ project:
     sets are equal or complementary, that there are 2^(n-1) - 1 such planes,
     that each facet is nonempty and its plane has dimension n - 2, and exactly
     which of them are also ridge planes: all of them for odd n, all but
-    2^(n-2) for even n. The source paper (DICTO, The Vacuus and the Resonus)
+    2^(n-2) for even n. It also proves that no ridge plane is a mirror
+    x_i = x_j of the braid arrangement. The source paper (DICTO, The Vacuus and the Resonus)
     calls the two families the Vacuus and the Resonus. The proofs build on
     TauCeti's formalization of Rado's theorem.
     Audience: readers of polytope geometry and Mathlib users working with
@@ -49,16 +50,17 @@ sources:
       - name: "DICTO"
         orcid: "0009-0001-2620-2036"
         github: "DICTOR-Master"
-    id: "doi:10.5281/zenodo.24521889"
+    id: "doi:10.5281/zenodo.24581549"
     type: "paper"
-    location: "Zenodo, Version 1 (all versions: doi:10.5281/zenodo.24521888); Theorem 3 (i) to (iv) and Theorem 5"
+    location: "Zenodo, Version 2 (all versions: doi:10.5281/zenodo.24521888); Theorem 3 (i) to (v) and Theorem 5"
     relationship: "formalizes"
     note: >-
       Read (the statements formalized and their proofs). Theorem 3 (i) is
       span_centred_ridge, (ii) is plate_eq_iff, (iii) is card_plateSet with
       plates_three to plates_eight, and card_ridge_planes (through
       plateSet_eq_ridge_planes) for all ridges, (iv) is dirs_eq_plate_iff,
-      resonusSet_subset_plateSet_of_odd and card_resonus_diff_plate_even;
+      resonusSet_subset_plateSet_of_odd and card_resonus_diff_plate_even,
+      (v) is permPlate_ne_braidMirror and braidMirror_not_mem_plateSet;
       Theorem 5 (the facet-parallel planes of the permutohedron; a
       classical arrangement, the restricted all-subset or resonance
       arrangement, which the paper names the Resonus; 2^(n-1) - 1 planes) is
@@ -163,7 +165,7 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalized (Challenge, 33 theorems): the faces of the permutohedron from
+    Formalized (Challenge, 35 theorems): the faces of the permutohedron from
     ordered partitions (exposed, dimension n - m) and the converse (every
     nonempty exposed face comes from an ordered partition; dimension n - k
     gives k blocks; facets are the faces of one proper nonempty set), facets
@@ -172,11 +174,14 @@ status:
     n = 3 to 8), the same number for the planes through the centre and all
     nonempty exposed faces of dimension n - 3 (n >= 3), and the
     Resonus: when two facets share a plane, the number 2^(n-1) - 1,
-    nonempty facets and dimension, and which Resonus planes are ridge planes.
+    nonempty facets and dimension, and which Resonus planes are ridge planes;
+    and that no ridge plane is a mirror x_i = x_j of the braid arrangement
+    (Theorem 3 (v) of #120, added in version 2; Theorem 3 is formalized in
+    full).
     Faces are exposed faces in Mathlib's sense (IsExposed); faces defined as
     convex extreme subsets are not treated (for a polytope every face is
-    exposed; that fact is not formalized). Not formalized: Theorem 3 (v) of
-    #120 (no plate is a mirror); the type-B results and the catalogue of #120.
+    exposed; that fact is not formalized). Not formalized: the type-B results
+    (Theorem 3B) and the catalogue of #120.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
@@ -193,9 +198,10 @@ automation:
         machines. The faces, the ridge planes and the plate coincidences were
         written by the Opus agent; the count, the Resonus file, the converse
         face statements and the comparator setup by a Fable subagent, each
-        rebuilt and checked by the Opus agent.
+        rebuilt and checked by the Opus agent. Version 2 (Theorem 3 (v), the
+        file PermFaces/Mirror.lean) was written and checked by an Opus agent.
       cost:
-        wall_time: "about two days (26 to 27 November 2026)"
+        wall_time: "about two days (26 to 27 November 2026); version 2 (Theorem 3 (v)) on 22 December 2026"
         spend_usd: "subscription-based"
         hardware: "local Linux machines"
       prompting_notes: >-
@@ -260,7 +266,11 @@ fidelity:
     exactly when a = c, and then for its middle block), the inclusion for odd
     n and the number of Resonus planes that are not plates for even n; the
     paper's wording 'splits with a part of even size' is not stated
-    literally.
+    literally. (9) Theorem 3 (v): the mirror x_i = x_j is stated inside the
+    sum-zero space as braidMirror i j = {y : sum y = 0, y i = y j}, the
+    plane of the plates; braidMirror_not_mem_plateSet is stated for every n
+    (the paper says n >= 3; for n < 3 there are no ridges and plateSet n is
+    empty).
 
 review:
   status: "self-assessed"
@@ -271,7 +281,7 @@ review:
     library PermFaces (namespace PermFaces) into the
     namespace VR; the Solution restates the Challenge
     and transfers each proof from the library. The comparator accepts all
-    33 theorems and rejects a deliberately altered statement. Formal search
+    35 theorems and rejects a deliberately altered statement. Formal search
     (26 November 2026): Mathlib (no permutohedron faces), public Lean code
     for permutohedron, majorization and Rado; found TauCeti (Rado's theorem,
     used here); no earlier formalization of the ridge planes, their count or
@@ -413,6 +423,14 @@ alignment:
       status: "proved"
     - source: "#120 Theorem 3 (iv), n even (stated as the complement: 2^(n-2) Resonus planes are not plates)"
       lean: "VR.card_resonus_diff_plate_even"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 3 (v), each ridge: its plate is not a mirror x_i = x_j of the braid arrangement"
+      lean: "VR.permPlate_ne_braidMirror"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 3 (v): no plate is a mirror x_i = x_j of the braid arrangement"
+      lean: "VR.braidMirror_not_mem_plateSet"
       module: "Challenge"
       status: "proved"
 
