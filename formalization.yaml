@@ -205,7 +205,7 @@ automation:
         spend_usd: "subscription-based"
         hardware: "local Linux machines"
       prompting_notes: >-
-        DICTO stated the results in papers #105 and #120, asked for them in
+        DICTO stated the results in papers #105 and #120, proposed them in
         Lean, and chose the title.
   spend_usd: "subscription-based"
   notes: >-
