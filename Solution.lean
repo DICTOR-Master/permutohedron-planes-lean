@@ -392,6 +392,7 @@ theorem dirs_eq_plate_iff {key : Fin n → Fin 3} (hk : Function.Surjective key)
 /-- **The Vacuus plates that are Resonus planes** are those of the ridges whose outer blocks have equal size. -/
 theorem plate_mem_resonusSet_iff {key : Fin n → Fin 3} (hk : Function.Surjective key) :
     plate key ∈ resonusSet n ↔ bc key 0 = bc key 2 := by
+  rw [bridge_resonusSet]
   exact PermFaces.plate_mem_resonusSet_iff hk
 
 /-- **`n` odd: every Resonus plane is a Vacuus plate.** -/
