@@ -33,6 +33,7 @@
     "VR.resonus_eight",
     "VR.resonus_parallel",
     "VR.dirs_eq_plate_iff",
+    "VR.plate_mem_resonusSet_iff",
     "VR.resonusSet_subset_plateSet_of_odd",
     "VR.card_resonus_diff_plate_even",
     "VR.permPlate_ne_braidMirror",

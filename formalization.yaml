@@ -59,6 +59,7 @@ sources:
       span_centred_ridge, (ii) is plate_eq_iff, (iii) is card_plateSet with
       plates_three to plates_eight, and card_ridge_planes (through
       plateSet_eq_ridge_planes) for all ridges, (iv) is dirs_eq_plate_iff,
+      plate_mem_resonusSet_iff,
       resonusSet_subset_plateSet_of_odd and card_resonus_diff_plate_even,
       (v) is permPlate_ne_braidMirror and braidMirror_not_mem_plateSet;
       Theorem 5 (the facet-parallel planes of the permutohedron; a
@@ -165,7 +166,7 @@ related_formalizations:
 
 status:
   scope: >-
-    Formalized (Challenge, 35 theorems): the faces of the permutohedron from
+    Formalized (Challenge, 36 theorems): the faces of the permutohedron from
     ordered partitions (exposed, dimension n - m) and the converse (every
     nonempty exposed face comes from an ordered partition; dimension n - k
     gives k blocks; facets are the faces of one proper nonempty set), facets
@@ -176,8 +177,9 @@ status:
     Resonus: when two facets share a plane, the number 2^(n-1) - 1,
     nonempty facets and dimension, and which Resonus planes are ridge planes;
     and that no ridge plane is a mirror x_i = x_j of the braid arrangement
-    (Theorem 3 (v) of #120, added in version 2; Theorem 3 is formalized in
-    full).
+    (Theorem 3 (v) of #120, added in version 2; all five parts of Theorem 3
+    are stated, part (iv) as in fidelity (8)), and which plates are Resonus
+    planes (plate_mem_resonusSet_iff, version 2).
     Faces are exposed faces in Mathlib's sense (IsExposed); faces defined as
     convex extreme subsets are not treated (for a polytope every face is
     exposed; that fact is not formalized). Not formalized: the type-B results
@@ -212,7 +214,8 @@ automation:
     DICTO posed the formalization and directed the work; every definition,
     statement and proof was written by the agents. Every build was checked
     by a full recompilation, #print axioms (only propext, Classical.choice
-    and Quot.sound) and the lake comparator (with a negative control). No
+    and Quot.sound) and the lake comparator (with a negative control, run during development,
+    not part of this repository). No
     independent human line-by-line audit of the Lean code has been made.
     The match between the Challenge statements and the papers was checked by
     the agents only.
@@ -263,7 +266,8 @@ fidelity:
     finrank_vectorSpan_flagFace when m < n and is proved in the library
     (exists_vertex_flag) but not stated in the Challenge for m = n. (8)
     Theorem 3 (iv) is stated as dirs_eq_plate_iff (a plate is a Resonus plane
-    exactly when a = c, and then for its middle block), the inclusion for odd
+    exactly when a = c, and then for its middle block) and
+    plate_mem_resonusSet_iff, the inclusion for odd
     n and the number of Resonus planes that are not plates for even n; the
     paper's wording 'splits with a part of even size' is not stated
     literally. (9) Theorem 3 (v): the mirror x_i = x_j is stated inside the
@@ -281,7 +285,8 @@ review:
     library PermFaces (namespace PermFaces) into the
     namespace VR; the Solution restates the Challenge
     and transfers each proof from the library. The comparator accepts all
-    35 theorems and rejects a deliberately altered statement. Formal search
+    36 theorems and rejects a deliberately altered statement (run during
+    development, not part of this repository). Formal search
     (26 November 2026): Mathlib (no permutohedron faces), public Lean code
     for permutohedron, majorization and Rado; found TauCeti (Rado's theorem,
     used here); no earlier formalization of the ridge planes, their count or
@@ -415,6 +420,10 @@ alignment:
       status: "proved"
     - source: "#120 Theorem 3 (iv)"
       lean: "VR.dirs_eq_plate_iff"
+      module: "Challenge"
+      status: "proved"
+    - source: "#120 Theorem 3 (iv) (which plates are Resonus planes)"
+      lean: "VR.plate_mem_resonusSet_iff"
       module: "Challenge"
       status: "proved"
     - source: "#120 Theorem 3 (iv), n odd"

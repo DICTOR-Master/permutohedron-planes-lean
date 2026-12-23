@@ -35,13 +35,15 @@ that occurs on `P n` (`top n k`, the sum of the `k` largest entries). `facet S` 
    `plateSet_eq_ridge_planes`, `card_ridge_planes`: for `n ≥ 3` the set of plates equals `ridgePlanes n`, the set of planes
    through the centre and a nonempty exposed face of dimension `n - 3`, so the same formula counts those planes.
 
-*Resonus.* The Resonus plane of the facet of `S` is its direction space `vectorSpan ℝ (facet S) = dirs S`.
+*Resonus.* The Resonus plane of the facet of `S` is its direction space `vectorSpan ℝ (facet S) = dirs S`; `resonusSet n`
+collects these over the sets `∅ ≠ S ≠ univ`, which by `facet_eq_facet` (`n ≥ 2`) are all the facets.
 6. `vectorSpan_facet_eq_iff`, `dirs_eq_iff`: two facets have the same Resonus plane exactly when `S' = S` or `S' = Sᶜ`.
 7. `card_resonusSet`: there are `2^(n-1) - 1` Resonus planes; `resonus_three … resonus_eight`: `3, 7, 15, 31, 63, 127`.
 8. `resonus_parallel`: each Resonus plane is `dirs S` for a facet `S`; the facet is not empty and lies in the translate of
    the plane through any of its points; the plane has dimension `n - 2`.
 9. `dirs_eq_plate_iff`: the Resonus plane of `S` is the Vacuus plate of a ridge exactly when the outer blocks of the ridge
-   have equal size and `S` is its middle block or the complement.
+   have equal size and `S` is its middle block or the complement; `plate_mem_resonusSet_iff`: so the plate of a ridge is a
+   Resonus plane exactly when its outer blocks have equal size.
 10. `resonusSet_subset_plateSet_of_odd`, `card_resonus_diff_plate_even`: for odd `n ≥ 3` every Resonus plane is a Vacuus
     plate; for even `n ≥ 4` exactly `2^(n-2)` Resonus planes are not.
 
@@ -386,6 +388,11 @@ theorem resonus_parallel {D : Submodule ℝ (Fin n → ℝ)} (hD : D ∈ resonus
 theorem dirs_eq_plate_iff {key : Fin n → Fin 3} (hk : Function.Surjective key) (S : Finset (Fin n)) :
     dirs S = plate key ↔ bc key 0 = bc key 2 ∧ (S = block key 1 ∨ S = (block key 1)ᶜ) := by
   exact PermFaces.dirs_eq_plate_iff hk S
+
+/-- **The Vacuus plates that are Resonus planes** are those of the ridges whose outer blocks have equal size. -/
+theorem plate_mem_resonusSet_iff {key : Fin n → Fin 3} (hk : Function.Surjective key) :
+    plate key ∈ resonusSet n ↔ bc key 0 = bc key 2 := by
+  exact PermFaces.plate_mem_resonusSet_iff hk
 
 /-- **`n` odd: every Resonus plane is a Vacuus plate.** -/
 theorem resonusSet_subset_plateSet_of_odd (hn : 3 ≤ n) (ho : ¬ Even n) : resonusSet n ⊆ plateSet n := by

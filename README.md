@@ -13,19 +13,20 @@ proofs: `Solution.lean` from the library `PermFaces/`, which uses TauCeti's form
 copied unchanged except import paths into `Vendor/TauCeti/`; see `NOTICE`). Description and sources: `formalization.yaml`.
 `CLAIMS.md` maps every claim of the paper treated here to the theorems that prove it.
 
-Version 2 (22 December 2026) adds Theorem 3 (v) of #120, so that Theorem 3 is formalized in full:
+Version 2 (22 December 2026) adds Theorem 3 (v) of #120, so that all five parts of Theorem 3 are stated (part (iv) in the form of `formalization.yaml`, fidelity (8)):
 `permPlate_ne_braidMirror` (the plate of each ridge is not the mirror `xᵢ = xⱼ`, `i ≠ j`) and
 `braidMirror_not_mem_plateSet` (no plate of `plateSet n` is such a mirror), in the new library file
-`PermFaces/Mirror.lean`. The other 33 theorems are unchanged.
+`PermFaces/Mirror.lean`; and `plate_mem_resonusSet_iff` (the plate of a ridge is a Resonus plane exactly when its outer
+blocks have equal size), already proved in `PermFaces/Resonus.lean`. The other 33 theorems are unchanged.
 
 Check: `scripts/verify-comparator.sh`. Repository: https://github.com/DICTOR-Master/permutohedron-planes-lean.
 
 ## Checks
 
-All 35 compared theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`; the library and
-`Solution.lean` use neither `sorry` nor `native_decide`. Version 2 controls: three false statements next to Theorem 3 (v)
+All 36 compared theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`; the library and
+`Solution.lean` use neither `sorry` nor `native_decide`. Version 2 controls (run during development, not part of this repository): three false statements next to Theorem 3 (v)
 (the plane `y₀ = 0` for `n = 3` and the plane `y₀ + y₁ = 0` for `n = 4`, both plates, claimed not to be plates; the braid
-mirror claimed to be a plate), each with the proof of the true statement, fail to compile.
+mirror claimed to be a plate), each with the proof of the true statement, failed to compile.
 
 Submission: https://submit.palomar-registry.org/
 
